@@ -1,0 +1,47 @@
+{
+  "connection": {
+    "host": "your-oracle-host.com",
+    "port": 1521,
+    "service_name": "your_service_name",
+    "username": "your_username",
+    "password": "your_password",
+    "connection_timeout": 30,
+    "query_timeout": 300
+  },
+  "tables": {
+    "customers": {
+      "primary_key": "customer_id",
+      "required_columns": ["customer_id", "customer_name", "email"],
+      "data_types": {
+        "customer_id": "NUMBER",
+        "customer_name": "VARCHAR2(100)",
+        "email": "VARCHAR2(255)",
+        "phone": "VARCHAR2(20)",
+        "created_date": "DATE"
+      }
+    },
+    "orders": {
+      "primary_key": "order_id",
+      "required_columns": ["order_id", "customer_id", "order_date"],
+      "data_types": {
+        "order_id": "NUMBER",
+        "customer_id": "NUMBER",
+        "order_date": "DATE",
+        "total_amount": "NUMBER(10,2)",
+        "status": "VARCHAR2(20)"
+      }
+    }
+  },
+  "validation": {
+    "check_constraints": true,
+    "validate_data_types": true,
+    "check_foreign_keys": true,
+    "sample_size": 1000
+  },
+  "migration": {
+    "batch_size": 1000,
+    "use_staging_tables": true,
+    "backup_before_migration": true,
+    "rollback_on_error": true
+  }
+}

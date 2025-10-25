@@ -1,0 +1,46 @@
+{
+  "cleaning_rules": {
+    "remove_duplicates": true,
+    "fill_missing_values": true,
+    "standardize_formats": true,
+    "trim_whitespace": true,
+    "normalize_case": false
+  },
+  "data_types": {
+    "text_columns": ["customer_name", "email", "phone", "address"],
+    "numeric_columns": ["customer_id", "order_amount", "quantity"],
+    "date_columns": ["created_date", "updated_date", "order_date"],
+    "id_columns": ["customer_id", "order_id", "account_id"]
+  },
+  "format_standardization": {
+    "date_format": "%Y-%m-%d",
+    "numeric_precision": 2,
+    "currency_symbol": "$",
+    "phone_format": "+1-XXX-XXX-XXXX"
+  },
+  "missing_value_handling": {
+    "text_default": "",
+    "numeric_default": 0,
+    "date_default": "",
+    "custom_rules": {
+      "email": "unknown@example.com",
+      "phone": "000-000-0000"
+    }
+  },
+  "validation_rules": {
+    "email_validation": true,
+    "phone_validation": true,
+    "account_format_validation": true,
+    "date_range_validation": {
+      "enabled": true,
+      "min_date": "1900-01-01",
+      "max_date": "2030-12-31"
+    }
+  },
+  "output_settings": {
+    "preserve_original": true,
+    "create_backup": true,
+    "log_changes": true,
+    "report_format": "json"
+  }
+}

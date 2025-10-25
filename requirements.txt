@@ -1,0 +1,37 @@
+# Data Migration Toolkit - Requirements
+
+## Python Dependencies
+
+```
+pandas>=1.5.0
+openpyxl>=3.0.0
+numpy>=1.21.0
+```
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+## Optional Dependencies
+
+For Oracle integration (if needed):
+```
+cx_Oracle>=8.0.0
+sqlalchemy>=1.4.0
+```
+
+## System Requirements
+
+- Python 3.8 or higher
+- Windows, macOS, or Linux
+- Minimum 4GB RAM (8GB recommended for large datasets)
+- Disk space: 100MB for toolkit + space for data files
+
+## Usage Notes
+
+- All tools are designed to work with standard Python libraries
+- Oracle integration tools require additional Oracle client libraries
+- Tools are optimized for datasets up to 1M records
+- For larger datasets, consider using chunked processing

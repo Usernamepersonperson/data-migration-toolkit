@@ -1,0 +1,48 @@
+{
+  "audit_settings": {
+    "audit_type": "migration",
+    "compliance_standards": ["FCPA", "GDPR", "SOX"],
+    "data_classification": "confidential",
+    "retention_period_days": 2555
+  },
+  "documentation_requirements": {
+    "generate_summary_report": true,
+    "include_data_lineage": true,
+    "include_compliance_checks": true,
+    "include_recommendations": true,
+    "output_formats": ["json", "markdown", "pdf"]
+  },
+  "compliance_checks": {
+    "data_integrity": {
+      "check_duplicates": true,
+      "validate_required_fields": true,
+      "check_data_formats": true,
+      "verify_referential_integrity": true
+    },
+    "privacy_compliance": {
+      "detect_personal_data": true,
+      "check_data_anonymization": true,
+      "validate_consent_tracking": true,
+      "assess_data_retention": true
+    },
+    "security_compliance": {
+      "check_access_controls": true,
+      "validate_encryption": true,
+      "review_user_permissions": true,
+      "assess_audit_trail": true
+    }
+  },
+  "reporting": {
+    "include_executive_summary": true,
+    "detailed_findings": true,
+    "risk_assessment": true,
+    "remediation_recommendations": true,
+    "compliance_score": true
+  },
+  "output_settings": {
+    "output_directory": "./audit_reports",
+    "file_naming": "audit_report_{timestamp}",
+    "include_appendices": true,
+    "generate_charts": true
+  }
+}

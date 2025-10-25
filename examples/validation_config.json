@@ -1,0 +1,41 @@
+{
+  "validation_rules": {
+    "required_columns": ["account_id", "customer_name", "email"],
+    "data_types": {
+      "account_id": "string",
+      "customer_name": "string",
+      "email": "string",
+      "phone": "string",
+      "created_date": "datetime"
+    },
+    "format_validation": {
+      "email": {
+        "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "required": true
+      },
+      "phone": {
+        "pattern": "^\\+?[1-9]\\d{1,14}$",
+        "required": false
+      },
+      "account_id": {
+        "pattern": "^[A-Za-z0-9]{6,12}$",
+        "required": true
+      }
+    },
+    "cross_file_validation": {
+      "key_column": "account_id",
+      "check_consistency": true,
+      "tolerance_threshold": 0.95
+    }
+  },
+  "output_settings": {
+    "report_format": "json",
+    "include_details": true,
+    "save_intermediate_results": true
+  },
+  "processing_options": {
+    "parallel_processing": false,
+    "chunk_size": 10000,
+    "memory_limit_mb": 1024
+  }
+}
